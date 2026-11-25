@@ -1,0 +1,12 @@
+{
+  "updated": null,
+  "source": "Enter where these numbers come from (for example: TTD CRO board, read at 8:00 AM).",
+  "note": "Edit this file (or host a copy and set VITE_AVAILABILITY_URL) to show how many rooms are available. Leave a number as null if you do not know it.",
+  "groups": {
+    "rs50":  { "total": null, "available": null },
+    "rs100": { "total": null, "available": null },
+    "mid":   { "total": null, "available": null },
+    "ac":    { "total": null, "available": null },
+    "pac":   { "total": null, "available": null }
+  }
+}
