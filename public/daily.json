@@ -2,7 +2,7 @@
   "note": "Updated automatically by .github/workflows/update-daily.yml from TTD's own daily bulletin. 'now' is the morning situation (compartments and Sarva Darshan wait). Other darshan waits are not published by TTD and stay null unless you type them in.",
   "source": "TTD News (news.tirumala.org), TTD's own daily darshan bulletin",
   "sourceUrl": "https://news.tirumala.org/category/darshan/",
-  "updated": "2026-11-25T08:00:00+05:30",
+  "updated": "2026-11-25T19:30:14.814Z",
   "now": {
     "date": "2026-11-25",
     "compartmentsFull": 23,
@@ -73,76 +73,76 @@
       "annaprasadamLakh": null
     },
     {
-      "date": "2026-11-15",
       "pilgrims": 82173,
       "tonsures": null,
       "hundiCrore": null,
       "laddusLakh": null,
-      "annaprasadamLakh": null
+      "annaprasadamLakh": null,
+      "date": "2026-11-15"
     },
     {
-      "date": "2026-11-16",
       "pilgrims": 68495,
       "tonsures": null,
       "hundiCrore": null,
       "laddusLakh": null,
-      "annaprasadamLakh": null
+      "annaprasadamLakh": null,
+      "date": "2026-11-16"
     },
     {
-      "date": "2026-11-17",
       "pilgrims": 80833,
       "tonsures": null,
       "hundiCrore": null,
       "laddusLakh": null,
-      "annaprasadamLakh": null
+      "annaprasadamLakh": null,
+      "date": "2026-11-17"
     },
     {
-      "date": "2026-11-18",
       "pilgrims": 77092,
       "tonsures": 27615,
       "hundiCrore": 4.55,
       "laddusLakh": 4.19,
-      "annaprasadamLakh": 1.81
+      "annaprasadamLakh": 1.81,
+      "date": "2026-11-18"
     },
     {
-      "date": "2026-11-19",
       "pilgrims": 67915,
       "tonsures": null,
       "hundiCrore": null,
       "laddusLakh": null,
-      "annaprasadamLakh": null
+      "annaprasadamLakh": null,
+      "date": "2026-11-19"
     },
     {
-      "date": "2026-11-20",
       "pilgrims": 56695,
       "tonsures": null,
       "hundiCrore": null,
       "laddusLakh": null,
-      "annaprasadamLakh": null
+      "annaprasadamLakh": null,
+      "date": "2026-11-20"
     },
     {
-      "date": "2026-11-21",
       "pilgrims": 84014,
       "tonsures": null,
       "hundiCrore": null,
       "laddusLakh": null,
-      "annaprasadamLakh": null
+      "annaprasadamLakh": null,
+      "date": "2026-11-21"
     },
     {
-      "date": "2026-11-22",
       "pilgrims": 81516,
       "tonsures": null,
       "hundiCrore": null,
       "laddusLakh": null,
-      "annaprasadamLakh": null
+      "annaprasadamLakh": null,
+      "date": "2026-11-22"
     },
     {
-      "date": "2026-11-23",
       "pilgrims": 75640,
       "tonsures": 23439,
       "hundiCrore": 4.13,
       "laddusLakh": 4.04,
-      "annaprasadamLakh": 1.66
+      "annaprasadamLakh": 1.66,
+      "date": "2026-11-23"
     },
     {
       "date": "2026-11-24",
