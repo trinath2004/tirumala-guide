@@ -10,6 +10,7 @@ import HomePage from "./pages/HomePage";
 // only downloaded by visitors who open a map.
 const named = (loader, name) => lazy(() => loader().then((m) => ({ default: m[name] })));
 const TemplePage = lazy(() => import("./pages/TemplePage"));
+const TodayPage = lazy(() => import("./pages/TodayPage"));
 const DarshanPage = lazy(() => import("./pages/DarshanPage"));
 const SevasPage = lazy(() => import("./pages/SevasPage"));
 const FestivalsPage = lazy(() => import("./pages/FestivalsPage"));
@@ -30,7 +31,7 @@ const StatsPage = named(() => import("./pages/InfoPages"), "StatsPage");
 const NotFoundPage = named(() => import("./pages/InfoPages"), "NotFoundPage");
 
 const ROUTES = [
-  ["temple", TemplePage], ["darshan", DarshanPage], ["sevas", SevasPage], ["festivals", FestivalsPage], ["travel", TravelPage],
+  ["today", TodayPage], ["temple", TemplePage], ["darshan", DarshanPage], ["sevas", SevasPage], ["festivals", FestivalsPage], ["travel", TravelPage],
   ["stay", StayPage], ["food", FoodPage], ["places", PlacesPage], ["nature", NaturePage], ["map", MapPage], ["plan", PlanPage],
   ["essentials", EssentialsPage], ["suggest", SuggestPage], ["about", AboutPage], ["credits", CreditsPage], ["privacy", PrivacyPage],
   ["contact", ContactPage], ["stats", StatsPage],

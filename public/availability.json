@@ -1,12 +1,13 @@
 {
   "updated": null,
   "source": "Enter where these numbers come from (for example: TTD CRO board, read at 8:00 AM).",
-  "note": "Edit this file (or host a copy and set VITE_AVAILABILITY_URL) to show how many rooms are available. Leave a number as null if you do not know it.",
+  "note": "Edit this file (or host a copy and set VITE_AVAILABILITY_URL) to show how many rooms are available. Leave a number as null if you do not know it. A mutt can be added with its id from src/data/stay.js (for example m-vyasaraja); mutts normally do not publish room counts, so leave them null unless the mutt tells you.",
   "groups": {
     "rs50":  { "total": null, "available": null },
     "rs100": { "total": null, "available": null },
     "mid":   { "total": null, "available": null },
     "ac":    { "total": null, "available": null },
-    "pac":   { "total": null, "available": null }
+    "pac":   { "total": null, "available": null },
+    "m-vyasaraja": { "total": null, "available": null }
   }
 }

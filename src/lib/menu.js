@@ -1,5 +1,6 @@
 // Navigation. `key` is a translation key.
 export const PRIMARY = [
+  { key: "today", to: "/today" },
   { key: "darshan", to: "/darshan" },
   { key: "stay", to: "/stay" },
   { key: "places", to: "/places" },
@@ -10,6 +11,7 @@ export const MENU = [
   {
     group: "Plan your visit",
     items: [
+      { key: "today", to: "/today", icon: "📈" },
       { key: "darshan", to: "/darshan", icon: "🙏" },
       { key: "sevas", to: "/sevas", icon: "🪔" },
       { key: "festivals", to: "/festivals", icon: "🎉" },

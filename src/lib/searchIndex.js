@@ -12,6 +12,7 @@ const TYPE_WEIGHT = { place: 5, darshan: 4.5, seva: 4, stay: 4, mutt: 3.5, hotel
 export const TYPE_LABEL = { place: "Place", darshan: "Darshan", seva: "Seva", stay: "Stay", mutt: "Mutt", hotel: "Hotel", food: "Food", festival: "Special day", sanctuary: "Sanctuary", page: "Page", faq: "FAQ" };
 
 const PAGES = [
+  ["Today: pilgrims, waiting times, rooms full and vacant", "/today"],
   ["Darshan types, timings and ticket prices", "/darshan"], ["Sevas and their prices", "/sevas"], ["Special days and festivals", "/festivals"],
   ["Getting to Tirumala: air, rail, road, footpaths", "/travel"], ["Stay: TTD rooms, availability, mutts, hotels", "/stay"], ["Food and Annaprasadam", "/food"],
   ["Places to visit", "/places"], ["Sanctuaries and nature", "/nature"], ["Map of Tirumala and Tirupati", "/map"], ["Temple history and legends", "/temple"],
@@ -29,7 +30,7 @@ export function getIndex() {
   [...SEVAS_DAILY, ...SEVAS_WEEKLY].forEach((s) => add({ type: "seva", label: s.name, sub: `${s.day}. ${s.price}. ${s.note}`, emoji: "🪔", to: "/sevas" }));
   TTD_ACCOMMODATION.forEach((a) => add({ type: "stay", label: a.type, sub: `${a.price}. ${a.text}`, emoji: "🛏️", to: "/stay" }));
   STAY_POINTS.forEach((a) => add({ type: "stay", label: a.name, sub: a.text, emoji: "🏨", to: `/stay?hl=${a.id}` }));
-  MUTTS.forEach((m) => add({ type: "mutt", label: m.name, sub: m.text, emoji: "🛕", to: `/stay?hl=${m.id}`, extra: "mutt matham muttam" }));
+  MUTTS.forEach((m) => add({ type: "mutt", label: m.name, sub: m.text, emoji: "🛕", to: `/stay?hl=${m.id}`, extra: `mutt matham muttam ${m.aka || ""}` }));
   TIRUPATI_HOTELS.forEach((h) => add({ type: "hotel", label: h.name, sub: `${h.tier}. ${h.text}`, emoji: "🏩", to: `/stay?hl=${h.id}` }));
   [...FOOD_FREE, ...FOOD_PRASADAM, ...FOOD_STALLS, ...FOOD_TIRUPATI].forEach((f) => add({ type: "food", label: f.name, sub: f.text, emoji: f.icon, to: "/food" }));
   FESTIVALS.forEach((f) => add({ type: "festival", label: f.name, sub: f.text, emoji: f.emoji, to: "/festivals" }));

@@ -9,7 +9,7 @@ print and share, offline-ready). **It has no cart, no booking, no payments and n
 npm install
 npm run dev        # development
 npm run build      # production build in dist/
-npm test           # 30 tests
+npm test           # 39 tests
 ```
 
 ## What is inside (all under "More ▾" and the top bar)
@@ -39,3 +39,15 @@ notes and counts stay on the visitor's device. Optional `.env`: `VITE_SUPABASE_U
 ## Please verify before publishing
 Every price, timing, rule and map pin. Telugu wording needs a native-speaker review. The Privacy page is a plain
 summary, not legal advice. This site is not run by or affiliated with TTD.
+
+## Today page and automatic daily updates
+`/today` reads `public/daily.json`. A GitHub Actions job (`.github/workflows/update-daily.yml`, run by `scripts/update-daily.mjs`)
+reads TTD's own bulletin on https://news.tirumala.org (category "Darshan News") at about 7:40 AM, 9:10 AM and 3:00 PM IST,
+and saves: pilgrims, tonsures, hundi, laddus and free meals for the last full day; compartments waiting and the Sarva Darshan
+wait for the morning. Vercel rebuilds the site by itself when the file changes. TTD announces a day's total the next morning,
+so there is no official "today" pilgrim count. TTD does not publish waits for the other darshan types, so those show "Not published".
+If TTD changes its page and the job cannot read it, the job fails (GitHub emails you), the old numbers stay, and the app warns
+after 36 hours. Run it by hand from the Actions tab ("Run workflow").
+Rooms filled and vacant come from `public/availability.json`, which has no public source and is typed in by hand.
+Mutts such as Sri Vyasaraja Mutt (`m-vyasaraja`) publish no room counts, so their cards say so and link to the daily crowd.
+Needs repository setting: Settings, Actions, General, Workflow permissions, "Read and write permissions".

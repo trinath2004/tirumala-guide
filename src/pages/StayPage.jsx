@@ -4,12 +4,13 @@ import { CheckNote, MapsLink, Notice, OfficialLink, OnMapLink, PageHeader, hlCla
 import { AVAILABILITY_GROUPS, MUTT_NOTE, MUTTS, STAY_AREAS, STAY_POINTS, STAY_REFERENCE, TIRUPATI_HOTELS, HOTEL_NOTE, TTD_ACCOMMODATION, TTD_ROOM_RULES } from "../data/stay";
 import { useLang } from "../i18n/useLang";
 import { ageHours, describeGroup, useAvailability } from "../lib/availability";
+import { compareLatest, fmtNum, useDaily } from "../lib/daily";
 import { usePageTitle } from "../lib/usePageTitle";
 
 const STATUS_TEXT = { available: "Rooms available", few: "Few rooms left", full: "Full" };
 
-function AvailabilityPanel() {
-  const { status, data } = useAvailability();
+function AvailabilityPanel({ state }) {
+  const { status, data } = state;
   const [nowMs] = useState(() => Date.now());
   if (status === "loading") return <p className="muted" role="status">Loading availability…</p>;
   const groups = data?.groups ?? {};
@@ -61,9 +62,19 @@ function AvailabilityPanel() {
   );
 }
 
+/** Room numbers for one mutt, only if the owner entered them in availability.json under the mutt's id. */
+function MuttRooms({ entry }) {
+  const d = describeGroup(entry);
+  if (!d.known) return <p className="muted small">Rooms: not published.</p>;
+  return <p className="tg-avail-nums">{d.total !== null && <span>Total <strong>{d.total}</strong></span>}{d.occupied !== null && <span>Filled <strong>{d.occupied}</strong></span>}<span>Vacant <strong>{d.available}</strong></span></p>;
+}
+
 export default function StayPage() {
   const { t } = useLang();
   usePageTitle(t("stay"));
+  const avail = useAvailability();
+  const daily = useDaily();
+  const cmp = compareLatest(daily.data?.history);
   const [params] = useSearchParams();
   const hl = params.get("hl") || "";
 
@@ -71,7 +82,7 @@ export default function StayPage() {
     <div className="page tg-page">
       <PageHeader kicker="Stay and eat" title={`🛏️ ${t("stay")}`} lead="TTD rooms, free halls, guest houses, mutts and hotels. This guide shows information and maps only. Rooms are arranged on the official TTD portal or at the CRO." />
       <CheckNote />
-      <AvailabilityPanel />
+      <AvailabilityPanel state={avail} />
 
       <section aria-label="TTD accommodation types">
         <h2 className="tg-h2">🏛️ TTD (government trust) accommodation</h2>
@@ -104,14 +115,20 @@ export default function StayPage() {
         </div>
       </section>
 
-      <section aria-label="Mutts">
+      <section aria-label="Mutts" id="mutts">
         <h2 className="tg-h2">🛕 Mutts (religious guest houses)</h2>
         <Notice>{MUTT_NOTE}</Notice>
+        <Notice tone="info">
+          Mutts do not publish how many rooms are free.{" "}
+          {cmp.known ? <>Pilgrims at the temple on {cmp.latest.date}: <strong>{fmtNum(cmp.latest.pilgrims)}</strong>{cmp.diff ? ` (${cmp.diff > 0 ? "▲" : "▼"} ${fmtNum(Math.abs(cmp.diff))} vs ${cmp.prev.date})` : ""}.</> : null}{" "}
+          <Link to="/today">See today's crowd and waiting times</Link>.
+        </Notice>
         <div className="tg-grid wide">
           {MUTTS.map((m) => (
             <article key={m.id} id={m.id} className={`tg-card ${hlClass(hl, m.id)}`}>
               <h3 className="tg-h3">{m.name}</h3>
               <p>{m.text}</p>
+              <MuttRooms entry={avail.data?.groups?.[m.id]} />
               <div className="tg-actions"><MapsLink query={m.query} /><OnMapLink id={m.id} /></div>
             </article>
           ))}

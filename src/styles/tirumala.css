@@ -321,3 +321,11 @@ textarea.tg-input { resize: vertical; }
 .tg-head { display: block; position: static; padding: 0; border: 0; background: none; backdrop-filter: none; margin-bottom: 8px; }
 .tg-head h1 { margin: 4px 0 8px; }
 .nav-logo { background: linear-gradient(135deg, #f59e0b, #b91c1c); color: #fff; }
+
+/* ---------- today page ---------- */
+.tg-big { font-size: clamp(2.2rem, 8vw, 3.4rem); font-weight: 800; line-height: 1.1; margin: 8px 0 2px; }
+.tg-trend.up { color: #b45309; }
+.tg-trend.down { color: #166534; }
+.tg-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.tg-stat strong { font-size: 1.25rem; }
+.tg-stat span { color: var(--muted); font-size: .8rem; }

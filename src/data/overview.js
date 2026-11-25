@@ -34,6 +34,7 @@ export const HELPLINES = [
 
 // Used by the home page "At a glance" tiles.
 export const HOME_TILES = [
+  { to: "/today", icon: "📈", title: "Today", text: "Pilgrims today, waiting times by darshan type, and rooms full or vacant." },
   { to: "/darshan", icon: "🙏", title: "Darshan", text: "Every type of darshan, timings, ticket prices and how to get a slot." },
   { to: "/stay", icon: "🛏️", title: "Stay", text: "TTD rooms, availability, guest houses, mutts and hotels in Tirupati." },
   { to: "/travel", icon: "🚌", title: "Getting there", text: "Air, rail, road, bus and the two footpaths up the hill." },

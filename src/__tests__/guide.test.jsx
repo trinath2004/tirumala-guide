@@ -8,6 +8,8 @@ import { PLACES, SANCTUARIES } from "../data/places";
 import { PLANS } from "../data/essentials";
 import { AVAILABILITY_GROUPS, MUTTS, STAY_POINTS } from "../data/stay";
 import { describeGroup, ageHours } from "../lib/availability";
+import { compareLatest, sumRooms } from "../lib/daily";
+import { buildNext, parsePost, slugEntries } from "../../scripts/parse-ttd.mjs";
 import { allPins } from "../lib/pins";
 import { search } from "../lib/searchIndex";
 
@@ -72,6 +74,56 @@ describe("availability", () => {
   });
 });
 
+describe("daily counts", () => {
+  const hist = [{ date: "2026-11-10", pilgrims: 70000 }, { date: "2026-11-11", pilgrims: 80000 }, { date: "2026-11-12", pilgrims: 75000 }];
+  it("shows nothing when no day is recorded", () => {
+    expect(compareLatest([]).known).toBe(false);
+    expect(compareLatest([{ date: "2026-11-12", pilgrims: null }]).known).toBe(false);
+  });
+  it("compares the latest day with the day before and the average before it", () => {
+    expect(compareLatest(hist)).toMatchObject({ known: true, trend: "down", diff: -5000, avg: 75000, vsAvg: 0 });
+    expect(compareLatest([...hist, { date: "2026-11-13", pilgrims: 90000 }]).trend).toBe("up");
+    expect(compareLatest([hist[0]]).trend).toBe("none");
+  });
+  it("sums only room groups with both numbers", () => {
+    expect(sumRooms({ a: { total: 10, available: 4 }, b: { total: null, available: 3 } }, ["a", "b"])).toMatchObject({ total: 10, available: 4, occupied: 6, counted: 1, of: 2 });
+    expect(sumRooms({}, ["a"])).toBeNull();
+  });
+  it("lists Vyasaraja Mutt and finds it by search", () => {
+    expect(MUTTS.some((m) => m.id === "m-vyasaraja")).toBe(true);
+    expect(search("vyasaraja").some((r) => r.type === "mutt")).toBe(true);
+  });
+});
+
+describe("TTD bulletin reader", () => {
+  const post = `<h1>Total pilgrims who had darshan on 24.11.2026: 59,413</h1><p>Total pilgrims who had darshan on 24.11.2026: 59,413</p><p>Tonsures: 20,015</p><p>Hundi kanukalu: 4.50 CR</p><p>Laddu sale\u20263.18 Lac</p><p>Annaprasadam\u20261.68 Lac</p><p>Aswini hospital\u20262,242</p><p>Present Situation on 25-11-2026:</p><p>Waiting Compartments..23</p><p>Approx. Darshan Time for Sarvadarshanam (without SSD Tokens)\u202612 H</p>`;
+  it("reads a normal post", () => {
+    expect(parsePost(post)).toEqual({ date: "2026-11-24", pilgrims: 59413, tonsures: 20015, hundiCrore: 4.5, laddusLakh: 3.18, annaprasadamLakh: 1.68, situationDate: "2026-11-25", compartments: 23, sarvaWait: "12 hours" });
+  });
+  it("copes with ranges, missing compartments and odd wording", () => {
+    const a = parsePost("<p>Total pilgrims who had darshan on 18.11.2026: 77,092</p><p>Tonsures: 27,615</p><p>Darshan Time for Sarvadarshanam (without SSD Tokens)\u20268 \u2013 10 H.</p>");
+    expect(a).toMatchObject({ pilgrims: 77092, sarvaWait: "8\u201310 hours", compartments: null, hundiCrore: null });
+    const b = parsePost("<p>Total pilgrims who had darshan on 23.11.2026: 75,640</p><p>Present Situation on 24-11-2026:</p><p>Waiting Compartments..Present Direct Line.</p><p>Darshan Time for Sarvadarshanam (with out SSD Tokens)\u2026After 8 AM \u2026. 4 H.</p>");
+    expect(b).toMatchObject({ compartments: null, sarvaWait: "4 hours" });
+    expect(parsePost("<p>nothing here</p>")).toBeNull();
+  });
+  it("reads dates and counts from post addresses", () => {
+    const e = slugEntries('<a href="https://news.tirumala.org/total-pilgrims-who-had-darshan-on-23-11-2026-75640/">x</a><a href="https://news.tirumala.org/total-pilgrims-who-had-darshan-on-24-11-2026-59413/">y</a><a href="https://news.tirumala.org/total-pilgrims-who-had-darshan-on-24-11-2026-59413/">dup</a>');
+    expect(e.map((x) => x.date)).toEqual(["2026-11-24", "2026-11-23"]);
+    expect(e[0].pilgrims).toBe(59413);
+  });
+  it("merges safely: keeps old values, ignores absurd counts, bumps updated only on change", () => {
+    const old = { updated: "2026-11-24T08:00:00Z", history: [{ date: "2026-11-23", pilgrims: 75640, tonsures: 23439, hundiCrore: 4.13, laddusLakh: null, annaprasadamLakh: null }] };
+    const entries = [{ date: "2026-11-24", pilgrims: 59413 }, { date: "2026-11-25", pilgrims: 5 }, { date: "2026-11-23", pilgrims: 75640 }];
+    const n = buildNext(old, entries, parsePost(post), "2026-11-25T03:00:00Z");
+    expect(n.history.map((h) => h.date)).toEqual(["2026-11-23", "2026-11-24"]);
+    expect(n.history[0].tonsures).toBe(23439);
+    expect(n.now).toMatchObject({ date: "2026-11-25", compartmentsFull: 23, waits: { sarva: "12 hours", ssd: null } });
+    expect(n.updated).toBe("2026-11-25T03:00:00Z");
+    expect(buildNext(n, entries, parsePost(post), "2026-11-26T03:00:00Z").updated).toBe("2026-11-25T03:00:00Z");
+  });
+});
+
 describe("search", () => {
   it("finds places, darshan, sevas, mutts and Telugu words", () => {
     expect(search("silathoranam")[0].type).toBe("place");
@@ -85,7 +137,7 @@ describe("search", () => {
 
 describe("pages render", () => {
   it.each([
-    ["#/temple", /Temple & History/], ["#/darshan", /Darshan/], ["#/sevas", /Sevas/], ["#/festivals", /Special Days/],
+    ["#/today", /Today/], ["#/temple", /Temple & History/], ["#/darshan", /Darshan/], ["#/sevas", /Sevas/], ["#/festivals", /Special Days/],
     ["#/travel", /Getting There/], ["#/stay", /Stay/], ["#/food", /Food/], ["#/places", /Places to Visit/], ["#/nature", /Sanctuaries/],
     ["#/plan", /Plan & My List/], ["#/essentials", /Essentials & FAQ/], ["#/suggest", /Report a correction/], ["#/about", /About this guide/],
     ["#/credits", /Credits/], ["#/privacy", /Privacy/], ["#/contact", /Contact/], ["#/stats", /Visitor numbers/],

@@ -53,6 +53,7 @@ export const MUTTS = [
   { id: "m-pushpagiri", name: "Sri Pushpagiri Mutt", text: "A mutt guest house near the temple. Reserve by contacting the mutt directly.", ll: [13.6822, 79.3489], query: "Pushpagiri Mutt Tirumala" },
   { id: "m-raghavendra", name: "Sri Raghavendra Swamy Mutt", text: "The Mantralayam mutt's branch in Tirumala. Reserve with the mutt office.", ll: [13.6815, 79.3495], query: "Raghavendra Swamy Mutt Tirumala" },
   { id: "m-kashi", name: "Tirumala Kashi Mutt", text: "A traditional mutt known for its rituals and simple accommodation.", ll: [13.6832, 79.3472], query: "Kashi Mutt Tirumala" },
+  { id: "m-vyasaraja", name: "Sri Vyasaraja Mutt (Sosale)", aka: "vyasaraya vyasaraj vyasa raja sosale madhva", text: "A Madhva-tradition mutt of the Vyasaraja (Sosale) lineage. Rooms, if any, are run by the mutt and not by TTD, and the mutt does not publish how many are free. Contact the mutt office to ask. For how busy the temple is today, see the Today page.", ll: [13.6829, 79.3479], query: "Vyasaraja Mutt Tirumala", noRoomFeed: true },
   { id: "m-jeeyangar", name: "Pedda and Chinna Jeeyangar Mutts", text: "The two historic Jeeyangar mutts, founded in Ramanuja's tradition, which oversee many temple rituals. They are religious institutions rather than hotels.", ll: [13.6838, 79.3478], query: "Pedda Jeeyangar Mutt Tirumala" },
 ];
 export const MUTT_NOTE = "Mutts run their own rooms and rules. Most have no online booking. Contact the mutt directly, and expect limited rooms. Exact locations on the pin are approximate.";

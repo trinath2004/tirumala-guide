@@ -22,7 +22,8 @@ export default function HomePage() {
         <h1>{SITE.name}</h1>
         <p className="lead">{SITE.tagline}. Timings, ticket prices, rooms, food, places to visit and maps, all in one place.</p>
         <div className="tg-hero-actions">
-          <Link className="btn" to="/darshan">🙏 {t("darshan")}</Link>
+          <Link className="btn" to="/today">📈 {t("today")}</Link>
+          <Link className="btn-ghost" to="/darshan">🙏 {t("darshan")}</Link>
           <Link className="btn-ghost" to="/stay">🛏️ {t("stay")}</Link>
           <Link className="btn-ghost" to="/map">🗺️ {t("map")}</Link>
           <button type="button" className="btn-ghost" onClick={openSearch}>🔍 {t("search")}</button>
