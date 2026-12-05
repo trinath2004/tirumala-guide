@@ -2,10 +2,10 @@
   "note": "Updated automatically by .github/workflows/update-daily.yml from TTD's own daily bulletin. 'now' is the morning situation (compartments and Sarva Darshan wait). Other darshan waits are not published by TTD and stay null unless you type them in.",
   "source": "TTD News (news.tirumala.org), TTD's own daily darshan bulletin",
   "sourceUrl": "https://news.tirumala.org/category/darshan/",
-  "updated": "2026-12-04T03:05:39.100Z",
+  "updated": "2026-12-05T18:19:15.540Z",
   "now": {
-    "date": "2026-12-04",
-    "compartmentsFull": 24,
+    "date": "2026-12-05",
+    "compartmentsFull": 30,
     "waits": {
       "sarva": "12 hours",
       "ssd": null,
@@ -217,12 +217,20 @@
       "date": "2026-12-02"
     },
     {
-      "date": "2026-12-03",
       "pilgrims": 65829,
       "tonsures": 23457,
       "hundiCrore": 4.91,
       "laddusLakh": 3.32,
-      "annaprasadamLakh": 1.53
+      "annaprasadamLakh": 1.53,
+      "date": "2026-12-03"
+    },
+    {
+      "date": "2026-12-04",
+      "pilgrims": 55673,
+      "tonsures": 24331,
+      "hundiCrore": 3.95,
+      "laddusLakh": 3.26,
+      "annaprasadamLakh": 1.95
     }
   ]
 }
